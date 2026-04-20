@@ -8,6 +8,10 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+    <!-- Galaxy Canvas — fixed, covers entire page -->
+    <canvas id="galaxy-canvas"></canvas>
+
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container">
@@ -19,21 +23,38 @@
                 <li><a href="#skills" class="nav-link">Skills</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
+            <div class="nav-controls">
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="23"/>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                        <line x1="1" y1="12" x2="3" y2="12"/>
+                        <line x1="21" y1="12" x2="23" y2="12"/>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                    </svg>
+                </button>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
     <section id="home" class="hero">
-        <canvas id="particles-canvas"></canvas>
         <div class="container">
             <div class="hero-content">
                 <h1 class="hero-title">Hi, I'm Mike Julius Coloma</h1>
-                <p class="hero-subtitle">Web Developer | Skilled in Front-End & Back-End Development</p>
+                <p class="hero-subtitle"></p>
                 <p class="hero-description">I create responsive, user-friendly web applications with clean code and modern design principles.</p>
                 <div class="hero-buttons">
                     <a href="#projects" class="btn btn-primary">View My Work</a>
@@ -61,55 +82,99 @@
     <section id="projects" class="projects">
         <div class="container">
             <h2 class="section-title">Featured Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3>StrangeDomains</h3>
-                    </div>
-                    <p class="project-description">A domain management platform similar to GoDaddy. Developed domain lifecycle features including domain registration, renewal, transfer, and deletion. Collaborated with a team to deliver a comprehensive domain management solution.</p>
-                    <div class="project-tags">
-                        <span class="tag">Laravel</span>
-                        <span class="tag">React</span>
-                        <span class="tag">Inertia.js</span>
-                        <span class="tag">Tailwind</span>
-                        <span class="tag">API</span>
-                    </div>
-                    <!-- <div class="project-links">
-                        <a href="#" class="project-link">View Project</a>
-                    </div> -->
-                </div>
+            <div class="slider-wrapper">
+            <div class="slider-viewport">
+                    <div class="slider-track">
 
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3>KOLAB</h3>
-                    </div>
-                    <p class="project-description">A booking and reservation platform for community spaces. Clients can easily book cozy community places for meetings and events. Developed as part of a team to create an intuitive and user-friendly booking experience.</p>
-                    <div class="project-tags">
-                        <span class="tag">PHP</span>
-                        <span class="tag">Bootstrap</span>
-                        <span class="tag">JavaScript</span>
-                        <span class="tag">API</span>
-                    </div>
-                    <!-- <div class="project-links">
-                        <a href="#" class="project-link">View Project</a>
-                    </div> -->
-                </div>
+                        <!-- Project 01 -->
+                        <div class="project-card">
+                            <div class="project-card-top">
+                                <span class="project-number">01</span>
+                                <span class="project-status">Completed</span>
+                            </div>
+                            <h3 class="project-title">StrangeDomains</h3>
+                            <p class="project-role">Full-Stack Developer</p>
+                            <div class="project-divider"></div>
+                            <p class="project-description">A domain management platform similar to GoDaddy. Developed domain lifecycle features including domain registration, renewal, transfer, and deletion. Collaborated with a team to deliver a comprehensive domain management solution.</p>
+                            <div class="project-tags">
+                                <span class="tag">Laravel</span>
+                                <span class="tag">React</span>
+                                <span class="tag">Inertia.js</span>
+                                <span class="tag">Tailwind</span>
+                                <span class="tag">API</span>
+                            </div>
+                        </div>
 
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3>BaWaDi Water Installation</h3>
+                        <!-- Project 02 -->
+                        <div class="project-card">
+                            <div class="project-card-top">
+                                <span class="project-number">02</span>
+                                <span class="project-status">Completed</span>
+                            </div>
+                            <h3 class="project-title">KOLAB</h3>
+                            <p class="project-role">Full-Stack Developer</p>
+                            <div class="project-divider"></div>
+                            <p class="project-description">A booking and reservation platform for community spaces. Clients can easily book cozy community places for meetings and events. Developed as part of a team to create an intuitive and user-friendly booking experience.</p>
+                            <div class="project-tags">
+                                <span class="tag">PHP</span>
+                                <span class="tag">Bootstrap</span>
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">API</span>
+                            </div>
+                        </div>
+
+                        <!-- Project 03 -->
+                        <div class="project-card">
+                            <div class="project-card-top">
+                                <span class="project-number">03</span>
+                                <span class="project-status">Completed</span>
+                            </div>
+                            <h3 class="project-title">BaWaDi Water Installation</h3>
+                            <p class="project-role">Full-Stack Developer</p>
+                            <div class="project-divider"></div>
+                            <p class="project-description">A capstone project for tracking water installation processes. Developed a comprehensive system to monitor and manage the installation progress of water systems. Demonstrates full-stack development capabilities with real-time tracking features.</p>
+                            <div class="project-tags">
+                                <span class="tag">Capstone Project</span>
+                                <span class="tag">Tracking System</span>
+                                <span class="tag">Full Stack</span>
+                            </div>
+                        </div>
+
+                        <!-- Project 04 — Blank -->
+                        <div class="project-card project-card-blank">
+                            <div class="project-card-top">
+                                <span class="project-number">04</span>
+                                <span class="project-status project-status-wip">Coming Soon</span>
+                            </div>
+                            <h3 class="project-title">Project Title</h3>
+                            <p class="project-role">Your Role Here</p>
+                            <div class="project-divider"></div>
+                            <p class="project-description">Add your project description here.</p>
+                            <div class="project-tags">
+                                <span class="tag">Tech</span>
+                                <span class="tag">Stack</span>
+                            </div>
+                        </div>
+
+                        <!-- Project 05 — Blank -->
+                        <div class="project-card project-card-blank">
+                            <div class="project-card-top">
+                                <span class="project-number">05</span>
+                                <span class="project-status project-status-wip">Coming Soon</span>
+                            </div>
+                            <h3 class="project-title">Project Title</h3>
+                            <p class="project-role">Your Role Here</p>
+                            <div class="project-divider"></div>
+                            <p class="project-description">Add your project description here.</p>
+                            <div class="project-tags">
+                                <span class="tag">Tech</span>
+                                <span class="tag">Stack</span>
+                            </div>
+                        </div>
+
                     </div>
-                    <p class="project-description">A capstone project for tracking water installation processes. Developed a comprehensive system to monitor and manage the installation progress of water systems. Demonstrates full-stack development capabilities with real-time tracking features.</p>
-                    <div class="project-tags">
-                        <span class="tag">Capstone Project</span>
-                        <span class="tag">Tracking System</span>
-                        <span class="tag">Full Stack</span>
-                    </div>
-                    <!-- <div class="project-links">
-                        <a href="#" class="project-link">View Project</a>
-                    </div> -->
                 </div>
-            </div>
+            <div class="slider-dots"></div>
         </div>
     </section>
 
@@ -125,7 +190,7 @@
                         <li>Inertia.js</li>
                         <li>Tailwind CSS</li>
                         <li>Bootstrap</li>
-                        <li>HTML5 & CSS3</li>
+                        <li>HTML5 &amp; CSS3</li>
                         <li>JavaScript (ES6+)</li>
                         <li>Responsive Design</li>
                     </ul>
@@ -137,14 +202,14 @@
                         <li>PHP (Vanilla)</li>
                         <li>RESTful APIs</li>
                         <li>Database Design</li>
-                        <li>Authentication & Authorization</li>
+                        <li>Authentication &amp; Authorization</li>
                         <li>Server-side Logic</li>
                     </ul>
                 </div>
                 <div class="skill-category">
-                    <h3>Tools & Others</h3>
+                    <h3>Tools &amp; Others</h3>
                     <ul class="skill-list">
-                        <li>Git & GitHub</li>
+                        <li>Git &amp; GitHub</li>
                         <li>VS Code</li>
                         <li>API Development</li>
                         <li>Web Performance</li>
@@ -166,7 +231,6 @@
                     <a href="mailto:mjcoloma@gmail.com" class="contact-link">Email Me</a>
                     <a href="https://github.com/clmJuls" target="_blank" class="contact-link">GitHub</a>
                     <a href="https://www.linkedin.com/in/mike-julius" target="_blank" class="contact-link">LinkedIn</a>
-                    <!-- <a href="https://twitter.com" target="_blank" class="contact-link">Twitter</a> -->
                 </div>
             </div>
         </div>
